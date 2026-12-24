@@ -1,0 +1,1 @@
+<project><modelVersion>4.0.0</modelVersion><groupId>campus</groupId><artifactId>labs</artifactId><version>1</version><packaging>pom</packaging><modules><module>eureka-server</module><module>api-gateway</module><module>course-service</module><module>marks-service</module><module>student-service</module><module>monolith</module></modules></project>

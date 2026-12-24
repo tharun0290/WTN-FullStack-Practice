@@ -1,0 +1,14 @@
+node_modules/
+target/
+dist/
+.angular/
+*.log
+*.zip
+.env
+jdk*/
+apache-maven*/
+__pycache__/
+.work/
+frontend/angular/fundamentals.js
+documentation/Exercises.txt
+.labs.py

@@ -6,7 +6,11 @@
 
 ## Start locally
 
-In the prepared Windows workspace, double-click **Start-Demo.cmd**. Keep the terminal open. When the temporary password appears, open [Tibista](http://127.0.0.1:5181). Stop with Ctrl+C. This demo runs all business controllers in one process with H2 and local events. Data resets at shutdown.
+In the prepared Windows workspace, double-click **Start-Demo.cmd**. Keep the terminal open. Once startup finishes, open [Tibista](http://127.0.0.1:5181). Stop with Ctrl+C. This demo runs all business controllers in one process with H2 and local events. Data resets at shutdown.
+
+To run a second demo without stopping the first, run `node demo.mjs --second` from Capstone-Project. Open [the second demo](http://127.0.0.1:5182/login). It uses port 8187 for its API and has its own users and orders.
+
+## Build from source
 
 For a fresh checkout install JDK 21, Maven 3.9 and Node.js 22.12 or newer. Run these commands inside Capstone-Project.
 
@@ -17,9 +21,13 @@ npm run build --prefix frontend
 node demo.mjs
 ```
 
+## Vite development
+
+From the frontend folder, `npm run dev` serves the UI at http://localhost:5181 and proxies /api to the demo backend on 127.0.0.1:8186. Start the backend first. The combined launcher already serves both parts, so it needs no second Vite process. For a running Docker gateway use `npm run dev -- --mode gateway`. An explicit API_URL environment variable overrides either selection.
+
 ## Present the project
 
-Use different browser tabs for each account. The temporary password printed at startup works for all four sample users.
+Use different browser tabs for each account. All four sample users share a password. By default the launcher prints a new temporary password at startup. To reuse a demo password, set `SAMPLE_PASSWORD` or save it in the ignored file `.tools/demo-password.txt` inside Capstone-Project before starting. Use 10–128 characters. The environment variable takes priority. The launcher keeps configured passwords off screen.
 
 | Account | Walkthrough |
 |---|---|
